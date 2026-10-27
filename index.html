@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes outils</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1E1B19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231E1B19%27/%3E%3Crect x=%2714%27 y=%2714%27 width=%2715%27 height=%2715%27 rx=%274%27 fill=%27%23E30513%27/%3E%3Crect x=%2735%27 y=%2714%27 width=%2715%27 height=%2715%27 rx=%274%27 fill=%27%23FFC103%27/%3E%3Crect x=%2714%27 y=%2735%27 width=%2715%27 height=%2715%27 rx=%274%27 fill=%27%230E6B63%27/%3E%3Crect x=%2735%27 y=%2735%27 width=%2715%27 height=%2715%27 rx=%274%27 fill=%27%23FFFFFF%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Mise en page : en-tête sombre, grandes tuiles cliquables (une par outil), centrées ; une colonne sur cell */
+:root{
+  --fond:#F3F1EE; --surface:#FFFFFF; --texte:#1E1B19; --texte-2:#5E5853; --ligne:#DDD7D1; --entete:#1E1B19; --sur-entete:#FFFFFF;
+  --f-titre:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-texte:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --fond:#141211; --surface:#211E1C; --texte:#F2EDE9; --texte-2:#B4ABA4; --ligne:#38312E; --entete:#000000; color-scheme:dark;
+}}
+:root[data-theme="dark"]{ --fond:#141211; --surface:#211E1C; --texte:#F2EDE9; --texte-2:#B4ABA4; --ligne:#38312E; --entete:#000000; color-scheme:dark; }
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--f-texte);font-size:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+header{background:var(--entete);color:var(--sur-entete);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 18px}
+.entete{max-width:960px;margin:0 auto}
+header h1{margin:0;font-family:var(--f-titre);font-size:2.1rem;letter-spacing:.5px;line-height:1}
+header p{margin:6px 0 0;opacity:.75;font-size:.95rem}
+main{max-width:960px;margin:0 auto;padding-top:26px}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tuile{display:flex;flex-direction:column;text-decoration:none;color:var(--texte);background:var(--surface);
+  border:1px solid var(--ligne);border-radius:16px;overflow:hidden;transition:transform .12s, box-shadow .12s}
+.tuile:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.tuile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tuile .haut{background:var(--accent);border-bottom:5px solid var(--bande);display:flex;align-items:center;justify-content:center;height:120px}
+.tuile .haut svg{width:78px;height:78px}
+.tuile .bas{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tuile b{font-family:var(--f-titre);font-size:1.45rem;line-height:1.1}
+.tuile span{color:var(--texte-2);font-size:.92rem;line-height:1.35}
+.tuile small{margin-top:auto;padding-top:8px;color:var(--texte-2);font-size:.75rem;opacity:.8;word-break:break-all}
+@media (prefers-reduced-motion:reduce){ .tuile{transition:none} .tuile:hover{transform:none} }
+</style>
+</head>
+<body>
+<header>
+  <div class="entete">
+    <h1>Mes outils</h1>
+    <p>Accès rapide à mes pages</p>
+  </div>
+</header>
+<main>
+  <div class="tuiles" id="tuiles"></div>
+</main>
+
+<script>
+/* ===================== LIENS =====================
+   Pour ajouter un outil : copie un bloc { … }, change le titre, la description, l'adresse,
+   les couleurs et l'icône (pickleball, calendrier, casque, lien). */
+const LIENS = [
+  { titre:"Tournoi de pickleball", description:"Double Trouble : disponibilités, matchs à planifier et terrains.",
+    adresse:"https://despoiler0707.github.io/pickleball/", couleur:"#E30513", bande:"#FFC103", icone:"pickleball" },
+  { titre:"Réservation de terrain", description:"Préparer une partie : lieu, terrains, joueurs, et copier l'image à partager.",
+    adresse:"https://despoiler0707.github.io/terrains/", couleur:"#A6000E", bande:"#FFC103", icone:"calendrier" },
+  { titre:"Guide pas-à-pas à grand-maman", description:"Écouter la télé avec le casque, une étape à la fois.",
+    adresse:"https://despoiler0707.github.io/guide-grand-maman/", couleur:"#0E6B63", bande:"#5FC2B5", icone:"casque" },
+];
+
+/* ===================== ICÔNES ===================== */
+const ICONES = {
+  pickleball:`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(30 50 50)">
+    <path d="M45 58L55 58L54.5 66L45.5 66Z" fill="#1E1B19"/><rect x="45" y="63" width="10" height="28" rx="3" fill="#1E1B19"/>
+    <path d="M45 67L55 64M45 72L55 69M45 77L55 74M45 82L55 79M45 87L55 84" stroke="#4A4542" stroke-width="1.6"/>
+    <rect x="43" y="88" width="14" height="7" rx="3.5" fill="#FFFFFF"/>
+    <path d="M45 4H55A16 16 0 0 1 71 20V50A11 11 0 0 1 60 61H40A11 11 0 0 1 29 50V20A16 16 0 0 1 45 4Z" fill="#FFC103" stroke="#FFFFFF" stroke-width="4.5"/>
+    <path d="M47 10H53A11 11 0 0 1 64 21V48A7 7 0 0 1 57 55H43A7 7 0 0 1 36 48V21A11 11 0 0 1 47 10Z" fill="#FFD54A"/>
+    <rect x="31.5" y="42" width="37" height="6" fill="#A6000E"/></g>
+    <path d="M2 36l8 -4M4 44l7 -4" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+    <circle cx="19" cy="24" r="13" fill="#DFF03A" stroke="#1E1B19" stroke-width="1.3"/>
+    <g fill="#7E8700"><circle cx="19" cy="24" r="1.7"/><circle cx="19" cy="16.85" r="1.7"/><circle cx="25.24" cy="20.36" r="1.7"/><circle cx="25.24" cy="27.64" r="1.7"/><circle cx="19" cy="31.15" r="1.7"/><circle cx="12.76" cy="27.64" r="1.7"/><circle cx="12.76" cy="20.36" r="1.7"/></g></svg>`,
+  calendrier:`<svg viewBox="0 0 100 100" aria-hidden="true">
+    <rect x="14" y="20" width="72" height="66" rx="10" fill="#FFFFFF"/><path d="M14 30a10 10 0 0 1 10-10h52a10 10 0 0 1 10 10v10H14Z" fill="#FFC103"/>
+    <rect x="30" y="11" width="8" height="18" rx="4" fill="#1E1B19"/><rect x="62" y="11" width="8" height="18" rx="4" fill="#1E1B19"/>
+    <g fill="#DDD7D1"><rect x="25" y="49" width="12" height="10" rx="2"/><rect x="44" y="49" width="12" height="10" rx="2"/><rect x="25" y="66" width="12" height="10" rx="2"/><rect x="44" y="66" width="12" height="10" rx="2"/><rect x="63" y="66" width="12" height="10" rx="2"/></g>
+    <rect x="63" y="49" width="12" height="10" rx="2" fill="#E30513"/><path d="M66 54l2.5 2.5 4.5-5" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  casque:`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 60V52a32 32 0 0 1 64 0v8"/><rect x="14" y="58" width="18" height="28" rx="7" fill="#FFFFFF"/><rect x="68" y="58" width="18" height="28" rx="7" fill="#FFFFFF"/></svg>`,
+  lien:`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round">
+    <path d="M44 56a14 14 0 0 0 20 0l12-12a14 14 0 0 0-20-20l-4 4"/><path d="M56 44a14 14 0 0 0-20 0L24 56a14 14 0 0 0 20 20l4-4"/></svg>`
+};
+
+/* ===================== AFFICHAGE ===================== */
+const zone = document.getElementById("tuiles");
+LIENS.forEach(l => {
+  const a = document.createElement("a");
+  a.className = "tuile"; a.href = l.adresse;
+  a.style.setProperty("--accent", l.couleur || "#1E1B19");
+  a.style.setProperty("--bande", l.bande || "#FFC103");
+  a.innerHTML = `<div class="haut">${ICONES[l.icone] || ICONES.lien}</div><div class="bas"><b></b><span></span><small></small></div>`;
+  a.querySelector("b").textContent = l.titre;
+  a.querySelector("span").textContent = l.description || "";
+  a.querySelector("small").textContent = l.adresse.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  zone.appendChild(a);
+});
+</script>
+</body>
+</html>
